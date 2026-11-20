@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>산책 with 댕댕</title>
+<style>
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background:#f8fafc; color:#0f172a; display:flex; align-items:center; justify-content:center; min-height:100vh; margin:0; text-align:center; padding:24px; }
+  .card { max-width: 320px; width: 100%; display: flex; flex-direction: column; gap: 12px; }
+  p { color:#64748b; font-size:14px; line-height:1.6; margin: 0 0 8px; }
+  .btn { display:block; padding:14px 20px; border-radius:12px; font-weight:700; font-size:15px; text-decoration:none; box-sizing:border-box; }
+  .btn-primary { background:#4a8a4a; color:#ffffff; }
+  .btn-secondary { background:#ffffff; color:#4a8a4a; border:1.5px solid #4a8a4a; }
+</style>
+</head>
+<body>
+<div class="card">
+  <p>친구가 공유한 산책 코스를<br />앱에서 확인해보세요!</p>
+  <a class="btn btn-primary" href="#" id="open-app-link">앱에서 열기</a>
+  <a class="btn btn-secondary" href="#" id="store-link">앱이 없으신가요? 스토어에서 받기</a>
+</div>
+<script>
+(function () {
+  var params = new URLSearchParams(window.location.search);
+  var courseId = params.get("id");
+  var deepLink = courseId ? "dog-walk://detail/" + encodeURIComponent(courseId) : "dog-walk://";
+  var ua = navigator.userAgent || "";
+  var isIOS = /iPhone|iPad|iPod/i.test(ua);
+  var isAndroid = /Android/i.test(ua);
+  var iosStoreUrl = null;
+  var androidStoreUrl = "https://play.google.com/store/apps/details?id=com.dog.walk";
+  var storeUrl = isIOS ? iosStoreUrl : isAndroid ? androidStoreUrl : null;
+
+  document.getElementById("open-app-link").href = deepLink;
+
+  var storeLinkEl = document.getElementById("store-link");
+  if (storeUrl) {
+    storeLinkEl.href = storeUrl;
+  } else {
+    storeLinkEl.style.display = "none";
+  }
+})();
+</script>
+</body>
+</html>
