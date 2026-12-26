@@ -37,5 +37,8 @@
   },
   {
     "name": "quantum-flick"
+  },
+  {
+    "name": "quantum-gomoku"
   }
 ]
