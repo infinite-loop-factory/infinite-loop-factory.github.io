@@ -40,5 +40,11 @@
   },
   {
     "name": "quantum-gomoku"
+  },
+  {
+    "name": "quantum-curling"
+  },
+  {
+    "name": "quantum-reversi"
   }
 ]
